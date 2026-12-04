@@ -86,6 +86,20 @@ Gathered on 2026-12-04 from the most-starred forks of `nvim-lua/kickstart.nvim` 
 | [nickjvandyke/nvim](https://github.com/nickjvandyke/nvim) | Modern full config with its own namespace (`lua/nvandyke/`), flash, auto-save, AI plugins, stylua CI. |
 | [nvim-java/starter-kickstart](https://github.com/nvim-java/starter-kickstart) | Kickstart preconfigured for Java. |
 | [jmbuhr/kickstart.nvim-quarto-example](https://github.com/jmbuhr/kickstart.nvim-quarto-example) | Kickstart set up for Quarto / data-science notebooks. |
+| [tragdate/soyvim](https://github.com/tragdate/soyvim) | Uses `vim.pack.add` (matching current upstream) in `lua/custom/plugins/myplugins.lua`, plus `cmdheight = 0` and Rust build helpers. |
+
+### Adding a plugin with `vim.pack.add` (from `tragdate/soyvim`)
+Create a file such as `lua/custom/plugins/myplugins.lua` and call `vim.pack.add` followed by `setup()`:
+```lua
+local function gh(repo) return 'https://github.com/' .. repo end
+
+vim.pack.add {
+  gh 'kdheepak/lazygit.nvim',
+  gh 'sainnhe/sonokai',
+}
+
+pcall(vim.cmd.colorscheme, 'sonokai')
+```
 
 ### Options and keymaps seen in joaobibiano's fork
 | Setting | Effect |
@@ -114,7 +128,7 @@ Gathered on 2026-12-04 from the most-starred forks of `nvim-lua/kickstart.nvim` 
 | [johmsalas/text-case.nvim](https://github.com/johmsalas/text-case.nvim) | joaobibiano | Convert between camelCase, snake_case and so on, with a Telescope picker. |
 | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | joaobibiano | Sidebar file explorer (kickstart's optional `neo-tree` is the equivalent). |
 | [folke/trouble.nvim](https://github.com/folke/trouble.nvim) | developedbyed | Diagnostics list (`<leader>xx`, buffer-only `<leader>xd`). |
-| [kdheepak/lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) | developedbyed | Full lazygit UI in a floating window (`:LazyGit`). |
+| [kdheepak/lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) | developedbyed, soyvim | Full lazygit UI in a floating window (`:LazyGit`). |
 | [sindrets/diffview.nvim](https://github.com/sindrets/diffview.nvim) | developedbyed | Side-by-side diffs and file history. |
 | [folke/noice.nvim](https://github.com/folke/noice.nvim) | developedbyed | Replaces the cmdline, messages and popups with nicer UI. |
 | [rachartier/tiny-inline-diagnostic.nvim](https://github.com/rachartier/tiny-inline-diagnostic.nvim) | developedbyed | Compact inline diagnostics (turns off default virtual text). |
@@ -122,3 +136,4 @@ Gathered on 2026-12-04 from the most-starred forks of `nvim-lua/kickstart.nvim` 
 | [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | developedbyed | Configurable statusline with themes (replaces `mini.statusline`). |
 | [karb94/neoscroll.nvim](https://github.com/karb94/neoscroll.nvim) | developedbyed | Smooth scrolling animations. |
 | [folke/flash.nvim](https://github.com/folke/flash.nvim) | nickjvandyke | Jump to any visible location in a few keystrokes. |
+| [quarto-dev/quarto-nvim](https://github.com/quarto-dev/quarto-nvim) + [jmbuhr/otter.nvim](https://github.com/jmbuhr/otter.nvim) | jmbuhr, joenyr | LSP, completion and code execution inside Quarto/Markdown code blocks. |
