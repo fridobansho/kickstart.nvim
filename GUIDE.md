@@ -71,26 +71,54 @@ Press `<leader>` and wait: which-key shows what is available. `<leader>sk` searc
 ### Optional modules (`lua/kickstart/plugins/`, enable at the bottom of `init.lua`)
 `debug` (DAP debugger), `indent_line` (indent guides), `lint` (nvim-lint linters), `autopairs` (auto-close brackets), `neo-tree` (file tree, `\`).
 
-## Commonly chosen additions in forks (general community knowledge, not a live survey)
-These are well-known and widely used. Check each project's README before adding. Put them in `lua/custom/plugins/`.
-| Choice | Effect |
+## What real forks do (sourced from GitHub)
+Gathered on 2026-12-04 from the most-starred forks of `nvim-lua/kickstart.nvim` (`gh api repos/nvim-lua/kickstart.nvim/forks?sort=stargazers`) by reading their config files.
+
+> [!NOTE]
+> Most forks were created when kickstart used **lazy.nvim**. Their plugin specs (`return { 'author/plugin', ... }`) are lazy.nvim format. Current upstream uses built-in `vim.pack`, so translate them to `vim.pack.add { 'https://github.com/author/plugin' }` plus a `require('plugin').setup {}` call, in a file under `lua/custom/plugins/`. Check each plugin's README.
+
+### Forks worth reading
+| Fork | Notes |
 |---|---|
-| `vim.o.relativenumber = true` | Relative line numbers for fast `Nj`/`Nk` jumps. |
-| `vim.o.tabstop/shiftwidth/expandtab` | Your indent style. |
-| `vim.o.wrap = false` | Don't wrap long lines. |
-| `vim.o.termguicolors` | True colour (default on in recent Neovim). |
-| Keymaps `<C-d>zz` / `<C-u>zz` | Keep cursor centred when paging. |
-| Visual `J`/`K` move lines | `:m '>+1<CR>gv=gv` moves the selected lines. |
-| Visual `<` / `>` that keep selection | Re-select after indenting. |
-| oil.nvim | Edit the filesystem like a buffer. |
-| harpoon (v2) | Pin and jump between a few key files. |
-| flash.nvim | Jump anywhere on screen in 2–3 keys. |
-| lazygit.nvim / neogit / vim-fugitive | Full Git UI inside Neovim. |
-| trouble.nvim | Nicer diagnostics/quickfix list. |
-| nvim-ufo | Better code folding. |
-| undotree | Browse undo history as a tree. |
-| nvim-treesitter-context | Sticky function/class header on top. |
-| lualine / bufferline | Fancier statusline / tabs. |
-| snacks.nvim / fzf-lua | Alternative picker and utilities. |
-| vim-sleuth / vim-tmux-navigator | Indent detection / seamless tmux and Neovim navigation. |
-| Catppuccin / gruvbox / rose-pine | Other colour schemes. |
+| [dam9000/kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim) | ~1000 stars, the most popular fork. Splits the single `init.lua` into modules. Useful if you want a multi-file layout. |
+| [joaobibiano/kickstart.nvim](https://github.com/joaobibiano/kickstart.nvim) | Keeps its own config in `lua/custom/core/` (options, keymaps, commands) and one file per plugin in `lua/custom/plugins/`. |
+| [developedbyed/kickstart.nvim](https://github.com/developedbyed/kickstart.nvim) | Visual/UI-heavy: dashboard, noice, smooth scrolling, lazygit, trouble. |
+| [nickjvandyke/nvim](https://github.com/nickjvandyke/nvim) | Modern full config with its own namespace (`lua/nvandyke/`), flash, auto-save, AI plugins, stylua CI. |
+| [nvim-java/starter-kickstart](https://github.com/nvim-java/starter-kickstart) | Kickstart preconfigured for Java. |
+| [jmbuhr/kickstart.nvim-quarto-example](https://github.com/jmbuhr/kickstart.nvim-quarto-example) | Kickstart set up for Quarto / data-science notebooks. |
+
+### Options and keymaps seen in joaobibiano's fork
+| Setting | Effect |
+|---|---|
+| `relativenumber = true` | Relative line numbers, so `5j` / `5k` are easy to count. |
+| `tabstop = 2`, `shiftwidth = 2`, `expandtab = true`, `autoindent = true` | 2-space indentation, tabs become spaces. |
+| `wrap = false` | Long lines scroll sideways instead of wrapping. |
+| Visual `J` / `K` -> `:m '>+1<CR>gv=gv` / `:m '<-2<CR>gv=gv` | Move the selected lines down/up and re-indent. |
+| Normal `<C-d>` / `<C-u>` -> `<C-d>zz` / `<C-u>zz` | Half-page scroll that keeps the cursor centred. |
+| Normal `n` / `N` -> `nzzzv` / `Nzzzv` | Next/previous search result, centred, folds opened. |
+| Normal `J` -> `mzJ`z` | Join lines without moving the cursor. |
+| Visual `<leader>D` -> `"_d` | Delete without overwriting the clipboard/register. |
+| `<leader>rw` -> `:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>` | Start a file-wide replace of the word under the cursor. |
+| `<leader>ee` / `ef` / `ec` / `er` | Toggle / reveal current file / collapse / refresh the nvim-tree file explorer. |
+
+### Plugins seen in forks and what they do
+| Plugin | Seen in | Effect |
+|---|---|---|
+| [ThePrimeagen/harpoon](https://github.com/ThePrimeagen/harpoon) (`harpoon2`) | joaobibiano | Pin a few files (`<leader>a`) and jump to them (`<leader>h1`..`h4`, `<C-e>` menu). |
+| [christoomey/vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) | joaobibiano | Use `<C-h/j/k/l>` across both tmux panes and Neovim splits. |
+| [tpope/vim-surround](https://github.com/tpope/vim-surround) | joaobibiano | Add, change or delete surrounding quotes/brackets (mini.surround already covers this in kickstart). |
+| [nvim-treesitter-context](https://github.com/nvim-treesitter/nvim-treesitter-context) | joaobibiano | Pins the current function/class header at the top (`max_lines = 5`). |
+| [f-person/git-blame.nvim](https://github.com/f-person/git-blame.nvim) | joaobibiano | Inline blame text with a relative date, and a key to open the commit URL. |
+| [github/copilot.vim](https://github.com/github/copilot.vim) | joaobibiano | AI completion, with accept remapped off `<Tab>`. |
+| [vim-test](https://github.com/vim-test/vim-test) + [vimux](https://github.com/preservim/vimux) | joaobibiano | Run the nearest test / test file (`<leader>T`, `<leader>t`) in a tmux pane. |
+| [johmsalas/text-case.nvim](https://github.com/johmsalas/text-case.nvim) | joaobibiano | Convert between camelCase, snake_case and so on, with a Telescope picker. |
+| [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | joaobibiano | Sidebar file explorer (kickstart's optional `neo-tree` is the equivalent). |
+| [folke/trouble.nvim](https://github.com/folke/trouble.nvim) | developedbyed | Diagnostics list (`<leader>xx`, buffer-only `<leader>xd`). |
+| [kdheepak/lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) | developedbyed | Full lazygit UI in a floating window (`:LazyGit`). |
+| [sindrets/diffview.nvim](https://github.com/sindrets/diffview.nvim) | developedbyed | Side-by-side diffs and file history. |
+| [folke/noice.nvim](https://github.com/folke/noice.nvim) | developedbyed | Replaces the cmdline, messages and popups with nicer UI. |
+| [rachartier/tiny-inline-diagnostic.nvim](https://github.com/rachartier/tiny-inline-diagnostic.nvim) | developedbyed | Compact inline diagnostics (turns off default virtual text). |
+| [windwp/nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag) | developedbyed | Auto-close and auto-rename HTML/JSX tags. |
+| [nvim-lualine/lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | developedbyed | Configurable statusline with themes (replaces `mini.statusline`). |
+| [karb94/neoscroll.nvim](https://github.com/karb94/neoscroll.nvim) | developedbyed | Smooth scrolling animations. |
+| [folke/flash.nvim](https://github.com/folke/flash.nvim) | nickjvandyke | Jump to any visible location in a few keystrokes. |
